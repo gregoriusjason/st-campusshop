@@ -25,6 +25,23 @@ All Java evidence is under src/test/java/de/campusshop/dispatch/. Format questio
 4. Attach JaCoCo at test JVM startup and record line/branch counters. Run seeded faults in a disposable copy. Collect local HTTP latency separately from CI to avoid machine-load flakiness.
 5. Run the exact CI command with clean and deliberately failing source. Record exit codes and retain reports.
 
+## Registration decision table
+
+This table was added during the review to make the implemented scenarios auditable. Rows follow the first condition that determines the outcome. A dash means later conditions do not affect that row. The test names identify the evidence for each expected result.
+
+| Valid input | Duplicate | Archive write | Tariff outcome | Index write | Expected response or observable effect | Check |
+|---|---|---|---|---|---|---|
+| No | – | – | – | – | 400, no call to registration for invalid fields | ManifestControllerTest.validatesFieldBeforeRegistration |
+| Yes | Yes | – | – | – | 409, original archive and listing retained | DispatchHttpTest.duplicateLeavesOriginalEvidenceAndListingUnchanged |
+| Yes | No | Fails | – | – | Failure propagates before pricing or indexing | RegistrationWorkflowTest.failedArchiveWriteStopsBeforePricingOrIndexing |
+| Yes | No | Succeeds | All known | Succeeds | 201, parcel charges sum to 16.99 in the worked example | DispatchHttpTest.twoKnownTariffsProduceThePublishedWorkedTotal |
+| Yes | No | Succeeds | Mixed | Succeeds | 201, missing tariff gives a null charge, every parcel counts | DispatchHttpTest.registersMixedParcelsAndReadsExactOriginalBytes |
+| Yes | No | Succeeds | All unknown | Succeeds | 201, zero total with both parcels retained | DispatchHttpTest.allUnratedParcelsStillRegisterWithZeroTotal |
+| Yes | No | Succeeds | Known | Fails | 500, remove the staged archive key | RegistrationFailureHttpTest.returnsStableProblemAndRemovesStagedManifestIfIndexWriteFails |
+| Yes | No | Succeeds | Unknown | Fails, cleanup fails too | Preserve the original exception with the cleanup failure suppressed | RegistrationWorkflowTest.failedCleanupPreservesThePrimaryErrorAndAddsContext |
+
+The two opt-in input probes qualify the first row: the default validation cases pass, but the null-body and identifier-format cases violate the expected input contract.
+
 ## Targets set before execution
 
 | Measure | Target and rationale |
@@ -52,3 +69,8 @@ Fast layers isolate causes and the HTTP suite checks customer-visible behaviour.
 | **Total ceiling** | **40** |
 
 These are planning allocations. Hosted provider tests, concurrency redesign and production load testing are outside this allocation.
+
+## Follow-up checks within the existing reserve
+
+1. Repeat the five seeded builds and record which of the seven suites reports a failure or error for each fault. Confirm that each build ran the same 55 cases. Use the resulting matrix to decide where unit, workflow and HTTP checks provide complementary evidence.
+2. Repeat the archive-read probe in eight fresh test JVMs on the same machine. Run four adjacent pairs in on/off, off/on, off/on, on/off order for JaCoCo. Each JVM gets 50 warm-ups and five batches of 100 reads. Before examining outcomes, retain the original 50 ms per-batch p95 target. Compare paired run p95s and the spread across processes. Four pairs provide a descriptive check of instrumentation sensitivity and repeatability.

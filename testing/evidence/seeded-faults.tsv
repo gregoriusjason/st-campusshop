@@ -1,6 +1,6 @@
-fault	maven_exit	expected_assertion	result
-round-down	1	ChargePolicyTest#calculatesAndRoundsExactly	killed
-ignore-duplicate	1	RegistrationWorkflowTest#duplicateStopsBeforeArchiveAndTariffLookup	killed
-discard-archive-bytes	1	DispatchHttpTest#registersMixedParcelsAndReadsExactOriginalBytes	killed
-leave-staged-object	1	RegistrationFailureHttpTest#returnsStableProblemAndRemovesStagedManifestIfIndexWriteFails	killed
-reverse-carrier-order	1	DispatchHttpTest#listsOldestFirstForOnlyTheRequestedCarrier	killed
+fault	maven_exit	expected_assertion	result	executed	ChargePolicyTest	CloudStorageContractTest	DispatchHttpTest	ManifestControllerTest	RegistrationFailureHttpTest	RegistrationWorkflowTest	TariffHttpContractTest
+round-down	1	ChargePolicyTest#calculatesAndRoundsExactly	killed	55	4	0	0	0	0	1	0
+ignore-duplicate	1	RegistrationWorkflowTest#duplicateStopsBeforeArchiveAndTariffLookup	killed	55	0	0	1	0	0	4	0
+discard-archive-bytes	1	DispatchHttpTest#registersMixedParcelsAndReadsExactOriginalBytes	killed	55	0	0	2	0	0	3	0
+leave-staged-object	1	RegistrationFailureHttpTest#returnsStableProblemAndRemovesStagedManifestIfIndexWriteFails	killed	55	0	0	0	0	1	2	0
+reverse-carrier-order	1	DispatchHttpTest#listsOldestFirstForOnlyTheRequestedCarrier	killed	55	0	0	1	0	0	0	0

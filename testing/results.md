@@ -8,8 +8,10 @@ Use Java 21 and the Maven wrapper from the root. The regression gate uses local 
 |---|---|---|
 | Default gate | `./mvnw -B -ntp clean verify` | Suite XML in `target/surefire-reports/`, line and branch reports in `target/site/jacoco/`. |
 | Focused specification checks | `./mvnw -B -ntp -Dtest=SpecificationGapProbe test` | Two current specification deviations. Expect a nonzero exit on the audited revision. |
-| Seeded faults | `python3 testing/run_seeded_faults.py` | Five full gate executions on single-edit, disposable copies and a TSV of triggering assertions. |
+| Seeded faults | `python3 testing/run_seeded_faults.py` | Five full gate executions on disposable copies. The TSV records the expected failing assertion, number of executed cases and failing or errored cases per suite. |
 | Read latency | `./mvnw -B -ntp -Dtest=ArchiveLatencyProbe test` | `target/archive-read-latency.csv`; time the probe separately from other builds. |
+
+For the follow-up timing comparison, run `python3 testing/compare_latency.py`. To recompute the published figures without another benchmark, run `python3 testing/compare_latency.py --summarise testing/evidence/latency-pairs.csv`.
 
 ## Regression and requirement coverage
 
@@ -39,6 +41,8 @@ All **5/5** planned transitions were exercised. Validation partitions covered wr
 
 Line coverage includes all 40 classes. The configuration package accounted for 21 of the 24 uncovered lines, mainly startup paths for real external dependencies. JaCoCo's branch denominator counts explicit decisions. Exceptional paths still require deliberate tests, and a suite can execute every counted branch with weak assertions. The five changes challenged independent outcomes: half-cent rounding, the early duplicate guard, byte preservation, index-failure cleanup and carrier ordering. Each full Maven gate exited 1 with the predicted assertion in Surefire XML. The selected changes establish detection for those specific regressions. [JaCoCo counts](evidence/coverage.tsv) · [Fault results](evidence/seeded-faults.tsv)
 
+On the repeat, each faulty build executed the same 55 named cases as the original green suite. The workflow suite detected four of five faults. DispatchHttpTest detected three, including reversed carrier ordering, which every other suite missed. Four pricing cases and one workflow case detected downward rounding, while the lifecycle suite passed. This supports keeping both the narrow half-cent inputs and the multi-shipment ordering scenario. The rollback HTTP test detected the staged archive left behind even though the endpoint still returned 500. The SDK contract suite stayed green throughout: none of these five changes altered its adapters. Counts in the final seven columns are failing or errored test cases, so multiple failures on one mutation count as one detected fault. [Per-suite fault observations](evidence/seeded-faults.tsv)
+
 Two specification probes reproduced two distinct input issues. A JSON null manifest yielded HTTP 500 where 400 was expected, and a noncanonical manifest number yielded 201 despite §2 requiring canonical UUIDs. The two probes were selected from inspection findings, so this yield gives no estimate of the residual defect rate. [Probe outcomes](evidence/specification-gaps.tsv) · [Inspection notes](review.md)
 
 ## Local latency and statistical limits
@@ -55,6 +59,19 @@ The probe used 50 warm-up reads, then five sequential batches of 100 requests in
 | Pooled | 500 | 0.949 | 1.433 | 4.041 |
 
 All batches stayed under the local target. The median dropped while the largest observation came in the last batch, showing why a single mean obscures the spread. The five batches reuse the client, application and host, so their observations can be dependent and are sensitive to warm-up and scheduler load. A production inference would require fresh processes, realistic payloads and concurrent workloads against a representative storage/network configuration. [Raw measurements](evidence/archive-read-latency.csv)
+
+### Fresh-process and instrumentation comparison
+
+Four adjacent on/off pairs used eight fresh JVMs on the same host, each with the original warm-up and 500 status- and byte-checked reads. JaCoCo was enabled first in pairs 1 and 4, and second in pairs 2 and 3. A distinct recording file confirmed the agent produced data only in the enabled runs. The table uses the nearest-rank p95 of each process's 500 requests; the target is evaluated separately on its batches of 100. Differences use unrounded values.
+
+| Pair | Coverage order | p95 on (ms) | p95 off (ms) | On minus off (ms) |
+|---|---|---:|---:|---:|
+| 1 | on, off | 2.999 | 1.321 | +1.678 |
+| 2 | off, on | 1.872 | 2.296 | -0.423 |
+| 3 | off, on | 1.770 | 1.335 | +0.435 |
+| 4 | on, off | 3.772 | 3.353 | +0.420 |
+
+All 4,000 measured reads returned the expected bytes. All 40 batch p95s met the 50 ms target, ranging from 0.985 to 9.866 ms. One uninstrumented read took 71.941 ms. A per-request limit of 50 ms would therefore have failed. The median paired p95 difference was +0.427 ms, with one negative pair. Recording coverage preserved the target decision on this workload. Four pairs on a shared laptop give limited precision for an overhead estimate. Comparing fresh processes reduces dependence on one JVM's warm-up history. The 4,000 reads remain clustered within eight processes. [Raw observations](evidence/latency-pairs.csv) · [Runner and calculation](compare_latency.py)
 
 ## Remaining test work and CI evidence
 

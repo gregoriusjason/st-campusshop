@@ -1,16 +1,10 @@
-# CW2 Student Template — CampusShop DataHub: Dispatch Manifest Hub
+# CampusShop DataHub Dispatch Manifest Hub
 
-A **starter project** for Coursework 2. The package structure, DTOs, domain model, configuration,
-controllers, the error handler, the simulated tariff client, the in-memory test doubles (so you can
-run locally without Docker), the Dockerfile, docker-compose and a runnable `.http` request file are
-provided; the **core logic is left for you to implement** (search for `TODO` /
-`UnsupportedOperationException`).
+This Java 21 service registers and prices parcel shipments, archives the original manifest and indexes shipments for retrieval. The Software Testing portfolio uses the existing ILP Coursework 2 implementation as its system under test.
 
-> Read the full task in the Coursework 2 specification.
+## Service components
 
-## What you implement
-
-| File | What's missing |
+| File | Responsibility |
 |---|---|
 | `service/ShipmentRegistrationService.java` | The registration flow: duplicate check (409), archive in S3, price every parcel, index in DynamoDB, clean-up if the DynamoDB write fails (spec §3.3, §4.0) |
 | `service/ShipmentQueryService.java` | Look-up by reference and by carrier, the archived manifest, delete (and your deletion policy) |
@@ -20,15 +14,6 @@ provided; the **core logic is left for you to implement** (search for `TODO` /
 | `repository/S3ManifestArchive.java` | The S3 manifest archive (spec §4.1) |
 | `repository/DynamoShipmentRepository.java` | The DynamoDB shipment table and its two indexes (spec §4.2, Appendix D) |
 | `src/test/.../*Test.java` | Replacement Software Testing regression suite |
-
-The controllers in `controller/` are already wired to the services — the endpoints answer once the
-service methods are implemented.
-
-Provided so you can develop and run locally without AWS: `SimulationTariffClient`,
-`InMemoryManifestArchive`, `InMemoryShipmentRepository`, `ManifestReader` (parses and validates the
-raw body), `ProblemReportAdvice`, `config/`, `dto/`, `model/`, `exception/`, the repository and client
-interfaces, `application.yml`, `Dockerfile`, `docker-compose.yml` and
-`http/dispatch-manifest-hub.http`.
 
 ## Run modes
 
@@ -57,7 +42,7 @@ against a running app.
 
 See the [test plan](testing/test-plan.md) and [test results](testing/results.md).
 
-## Submission
+## ILP CW2 submission
 
 Submit `ilp_submission_image.tar` plus the `source/` directory (all code + the `Dockerfile`). No
 README is required. See the spec §5.
