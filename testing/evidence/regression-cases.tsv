@@ -1,0 +1,56 @@
+suite	case	outcome
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[1]	pass
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[2]	pass
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[3]	pass
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[4]	pass
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[5]	pass
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[6]	pass
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[7]	pass
+CloudStorageContractTest	mapsAllIndexedAttributesAndUsesPlainNumberEncoding	pass
+CloudStorageContractTest	treatsMissingObjectAsEmptyAndPropagatesOtherStorageFailures	pass
+CloudStorageContractTest	sendsExactJsonBytesAndTheExpectedBucketAndKey	pass
+CloudStorageContractTest	checksManifestExistenceThroughBoundedIndexQuery	pass
+CloudStorageContractTest	decodesAnItemAndUsesPrimaryKeyForReadAndDelete	pass
+CloudStorageContractTest	readsOriginalBytesAndSendsTargetedDeletion	pass
+CloudStorageContractTest	consumesBothPagesFromTheAscendingCarrierIndex	pass
+DispatchHttpTest	twoKnownTariffsProduceThePublishedWorkedTotal	pass
+DispatchHttpTest	exposesHealthAndAStableProblemForUnknownRoutes	pass
+DispatchHttpTest	missingArchiveReportsNotFoundWhileIndexRemainsReadable	pass
+DispatchHttpTest	registersMixedParcelsAndReadsExactOriginalBytes	pass
+DispatchHttpTest	deleteRemovesIndexAndArchiveAndReturnsMissingOnRepeat	pass
+DispatchHttpTest	allUnratedParcelsStillRegisterWithZeroTotal	pass
+DispatchHttpTest	listsOldestFirstForOnlyTheRequestedCarrier	pass
+DispatchHttpTest	duplicateLeavesOriginalEvidenceAndListingUnchanged	pass
+ManifestControllerTest	mapsDuplicateAndUnexpectedWriteFailuresToStableProblems	pass
+ManifestControllerTest	forwardsTheSmallPositiveWeightBoundary	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[1]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[2]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[3]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[4]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[5]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[6]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[7]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[8]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[9]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[10]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[11]	pass
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[12]	pass
+ManifestControllerTest	reportsIncorrectMethodAndContentTypeBeforeRegistration	pass
+ManifestControllerTest	distinguishesTruncatedJsonFromInvalidFieldType	pass
+RegistrationFailureHttpTest	returnsStableProblemAndRemovesStagedManifestIfIndexWriteFails	pass
+RegistrationWorkflowTest	archivesBeforeRatingAndIndexesEachIndividuallyRoundedCharge	pass
+RegistrationWorkflowTest	failedCleanupPreservesThePrimaryErrorAndAddsContext	pass
+RegistrationWorkflowTest	failedIndexWriteRemovesTheExactArchivedObject	pass
+RegistrationWorkflowTest	failedArchiveWriteStopsBeforePricingOrIndexing	pass
+RegistrationWorkflowTest	duplicateStopsBeforeArchiveAndTariffLookup	pass
+TariffHttpContractTest	readTimeoutGivesNoTariff	pass
+TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[1]	pass
+TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[2]	pass
+TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[3]	pass
+TariffHttpContractTest	simulationIncludesBothCatalogEdges(String)[1]	pass
+TariffHttpContractTest	simulationIncludesBothCatalogEdges(String)[2]	pass
+TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[1]	pass
+TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[2]	pass
+TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[3]	pass
+TariffHttpContractTest	requestsTheTariffPathAndMapsMoneyAndSurcharge	pass
+TariffHttpContractTest	invalidTariffJsonGivesNoTariff	pass

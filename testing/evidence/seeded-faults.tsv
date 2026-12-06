@@ -1,0 +1,6 @@
+fault	maven_exit	expected_assertion	result
+round-down	1	ChargePolicyTest#calculatesAndRoundsExactly	killed
+ignore-duplicate	1	RegistrationWorkflowTest#duplicateStopsBeforeArchiveAndTariffLookup	killed
+discard-archive-bytes	1	DispatchHttpTest#registersMixedParcelsAndReadsExactOriginalBytes	killed
+leave-staged-object	1	RegistrationFailureHttpTest#returnsStableProblemAndRemovesStagedManifestIfIndexWriteFails	killed
+reverse-carrier-order	1	DispatchHttpTest#listsOldestFirstForOnlyTheRequestedCarrier	killed

@@ -1,0 +1,12 @@
+scope	covered_lines	total_lines	line_pct	covered_branches	total_branches	branch_pct
+TOTAL	343	367	93.46	30	30	100.00
+de.campusshop.dispatch.service	97	97	100.00	8	8	100.00
+de.campusshop.dispatch.client	31	31	100.00	8	8	100.00
+de.campusshop.dispatch.controller	30	30	100.00	0	0	n/a
+de.campusshop.dispatch	1	3	33.33	0	0	n/a
+de.campusshop.dispatch.config	7	28	25.00	0	0	n/a
+de.campusshop.dispatch.exception	8	8	100.00	0	0	n/a
+de.campusshop.dispatch.mapper	40	40	100.00	8	8	100.00
+de.campusshop.dispatch.dto	8	8	100.00	0	0	n/a
+de.campusshop.dispatch.model	9	9	100.00	2	2	100.00
+de.campusshop.dispatch.repository	112	113	99.12	4	4	100.00

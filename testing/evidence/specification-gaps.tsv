@@ -1,0 +1,3 @@
+case	observed_assertion	outcome
+nullJsonRequiresAClientErrorForMissingManifestFields	Status expected:<400> but was:<500>	reproduced
+manifestNumberMustUseTheCanonicalIdentifierFormat	Status expected:<400> but was:<201>	reproduced

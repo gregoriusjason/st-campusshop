@@ -1,0 +1,7 @@
+Commit 75a1e77: Import Dispatch Manifest Hub baseline without tests
+Command: ./mvnw -B -ntp clean test
+
+[INFO] No sources to compile
+[INFO] No tests to run.
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-06T00:28:01Z
