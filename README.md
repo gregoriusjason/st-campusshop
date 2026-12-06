@@ -52,8 +52,10 @@ docker save ilp:cw2 -o ilp_submission_image.tar
 
 Run `./mvnw -B -ntp clean verify` for the regression suite and the JaCoCo report at
 `target/site/jacoco/index.html`. The default tests use in-memory services, local HTTP stubs and
-mocked AWS SDK clients. The [test plan](testing/test-plan.md) links requirements to checks.
-The requests in `http/dispatch-manifest-hub.http` can also be run against a running app.
+mocked AWS SDK clients. The requests in `http/dispatch-manifest-hub.http` can also be run
+against a running app.
+
+See the [test plan](testing/test-plan.md) and [test results](testing/results.md).
 
 ## Submission
 
