@@ -19,7 +19,7 @@ provided; the **core logic is left for you to implement** (search for `TODO` /
 | `client/RestTariffClient.java` | The HTTP call to the external tariff service (spec §3) |
 | `repository/S3ManifestArchive.java` | The S3 manifest archive (spec §4.1) |
 | `repository/DynamoShipmentRepository.java` | The DynamoDB shipment table and its two indexes (spec §4.2, Appendix D) |
-| `src/test/.../*Test.java` | The unit and API tests (skeletons with `@Disabled` are provided) |
+| `src/test/.../*Test.java` | Replacement Software Testing regression suite |
 
 The controllers in `controller/` are already wired to the services — the endpoints answer once the
 service methods are implemented.
@@ -50,9 +50,10 @@ docker build -t ilp:cw2 .
 docker save ilp:cw2 -o ilp_submission_image.tar
 ```
 
-The test skeletons are annotated `@Disabled("TODO: implement")` so the project builds green from the
-start. Run the API checks in `http/dispatch-manifest-hub.http` (IntelliJ HTTP Client) against the
-running app.
+Run `./mvnw -B -ntp clean verify` for the regression suite and the JaCoCo report at
+`target/site/jacoco/index.html`. The default tests use in-memory services, local HTTP stubs and
+mocked AWS SDK clients. The [test plan](testing/test-plan.md) links requirements to checks.
+The requests in `http/dispatch-manifest-hub.http` can also be run against a running app.
 
 ## Submission
 
