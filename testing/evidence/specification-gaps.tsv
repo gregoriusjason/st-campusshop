@@ -1,3 +1,5 @@
-case	observed_assertion	outcome
-nullJsonRequiresAClientErrorForMissingManifestFields	Status expected:<400> but was:<500>	reproduced
-manifestNumberMustUseTheCanonicalIdentifierFormat	Status expected:<400> but was:<201>	reproduced
+test_case	input	expected_http	before_fix_http	after_fix_http	after_fix_registration_calls
+rejectsJsonNullBeforeRegistration	null JSON body	400	500	400	0
+rejectsNoncanonicalCarrierIdentifier	invalid carrierId	400	201	400	0
+rejectsNoncanonicalManifestNumber(String)[1]	manifestNo=non-uuid-manifest	400	201	400	0
+rejectsNoncanonicalManifestNumber(String)[2]	manifestNo=1-1-1-1-1	400	201	400	0

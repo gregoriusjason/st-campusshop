@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotBlank;
  * The carrier block of an inbound manifest.
  */
 public record CarrierDto(
-        @NotBlank String carrierId,
+        @CanonicalUuid String carrierId,
         String name,
         @NotBlank @Email String contactEmail) {
 }

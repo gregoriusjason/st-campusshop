@@ -31,6 +31,9 @@ public class ManifestReader {
      */
     public DispatchManifest read(byte[] body) throws IOException {
         DispatchManifest manifest = objectMapper.readValue(body, DispatchManifest.class);
+        if (manifest == null) {
+            throw new ManifestValidationException(List.of("manifest: must be a JSON object"));
+        }
         List<String> violations = validator.validate(manifest).stream()
                 .map(ManifestReader::describe)
                 .sorted()
