@@ -1,60 +1,60 @@
-suite	case	outcome
-ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[1]	pass
-ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[2]	pass
-ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[3]	pass
-ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[4]	pass
-ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[5]	pass
-ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[6]	pass
-ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[7]	pass
-CloudStorageContractTest	mapsAllIndexedAttributesAndUsesPlainNumberEncoding	pass
-CloudStorageContractTest	treatsMissingObjectAsEmptyAndPropagatesOtherStorageFailures	pass
-CloudStorageContractTest	sendsExactJsonBytesAndTheExpectedBucketAndKey	pass
-CloudStorageContractTest	checksManifestExistenceThroughBoundedIndexQuery	pass
-CloudStorageContractTest	decodesAnItemAndUsesPrimaryKeyForReadAndDelete	pass
-CloudStorageContractTest	readsOriginalBytesAndSendsTargetedDeletion	pass
-CloudStorageContractTest	consumesBothPagesFromTheAscendingCarrierIndex	pass
-DispatchHttpTest	twoKnownTariffsProduceThePublishedWorkedTotal	pass
-DispatchHttpTest	exposesHealthAndAStableProblemForUnknownRoutes	pass
-DispatchHttpTest	missingArchiveReportsNotFoundWhileIndexRemainsReadable	pass
-DispatchHttpTest	registersMixedParcelsAndReadsExactOriginalBytes	pass
-DispatchHttpTest	deleteRemovesIndexAndArchiveAndReturnsMissingOnRepeat	pass
-DispatchHttpTest	allUnratedParcelsStillRegisterWithZeroTotal	pass
-DispatchHttpTest	listsOldestFirstForOnlyTheRequestedCarrier	pass
-DispatchHttpTest	duplicateLeavesOriginalEvidenceAndListingUnchanged	pass
-ManifestControllerTest	mapsDuplicateAndUnexpectedWriteFailuresToStableProblems	pass
-ManifestControllerTest	forwardsTheSmallPositiveWeightBoundary	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[1]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[2]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[3]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[4]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[5]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[6]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[7]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[8]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[9]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[10]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[11]	pass
-ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[12]	pass
-ManifestControllerTest	reportsIncorrectMethodAndContentTypeBeforeRegistration	pass
-ManifestControllerTest	distinguishesTruncatedJsonFromInvalidFieldType	pass
-ManifestInputContractTest	rejectsJsonNullBeforeRegistration	pass
-ManifestInputContractTest	rejectsNoncanonicalCarrierIdentifier	pass
-ManifestInputContractTest	rejectsNoncanonicalManifestNumber(String)[1]	pass
-ManifestInputContractTest	rejectsNoncanonicalManifestNumber(String)[2]	pass
-RegistrationFailureHttpTest	returnsStableProblemAndRemovesStagedManifestIfIndexWriteFails	pass
-RegistrationWorkflowTest	archivesBeforeRatingAndIndexesEachIndividuallyRoundedCharge	pass
-RegistrationWorkflowTest	failedCleanupPreservesThePrimaryErrorAndAddsContext	pass
-RegistrationWorkflowTest	failedIndexWriteRemovesTheExactArchivedObject	pass
-RegistrationWorkflowTest	failedArchiveWriteStopsBeforePricingOrIndexing	pass
-RegistrationWorkflowTest	duplicateStopsBeforeArchiveAndTariffLookup	pass
-TariffHttpContractTest	readTimeoutGivesNoTariff	pass
-TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[1]	pass
-TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[2]	pass
-TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[3]	pass
-TariffHttpContractTest	simulationIncludesBothCatalogEdges(String)[1]	pass
-TariffHttpContractTest	simulationIncludesBothCatalogEdges(String)[2]	pass
-TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[1]	pass
-TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[2]	pass
-TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[3]	pass
-TariffHttpContractTest	requestsTheTariffPathAndMapsMoneyAndSurcharge	pass
-TariffHttpContractTest	invalidTariffJsonGivesNoTariff	pass
+suite	case	outcome	requirement	level	input_or_scenario	expected
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[1]	pass	R1	Unit: pricing	standard worked example. Base 4.50, price/kg 1.20, surcharge rate 0.10, weight 2.5 kg	Charge 8.25 at scale two
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[2]	pass	R1	Unit: pricing	express worked example. Base 6.00, price/kg 2.00, surcharge rate 0.15, weight 0.8 kg	Charge 8.74 at scale two
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[3]	pass	R1	Unit: pricing	just below half cent. Base 1.00, price/kg 1, surcharge rate 0, weight 0.0049 kg	Charge 1.00 at scale two
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[4]	pass	R1	Unit: pricing	exactly half cent. Base 1.00, price/kg 1, surcharge rate 0, weight 0.0050 kg	Charge 1.01 at scale two
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[5]	pass	R1	Unit: pricing	just above half cent. Base 1.00, price/kg 1, surcharge rate 0, weight 0.0051 kg	Charge 1.01 at scale two
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[6]	pass	R1	Unit: pricing	cent rounding after surcharge. Base 1.00, price/kg 1, surcharge rate 0.05, weight 0.005 kg	Charge 1.06 at scale two
+ChargePolicyTest	calculatesAndRoundsExactly(String, String, String, String, String, String)[7]	pass	R1	Unit: pricing	round a cent into the next unit. Base 9.99, price/kg 1, surcharge rate 0, weight 0.005 kg	Charge 10.00 at scale two
+CloudStorageContractTest	mapsAllIndexedAttributesAndUsesPlainNumberEncoding	pass	R3	Adapter: AWS SDK doubles	Index a shipment with a 1E+3 total	All nine DynamoDB item attributes match, including numeric value 1000
+CloudStorageContractTest	treatsMissingObjectAsEmptyAndPropagatesOtherStorageFailures	pass	R5	Adapter: AWS SDK doubles	S3 responds with missing key, then a different storage error	Missing key yields empty and the other error propagates
+CloudStorageContractTest	sendsExactJsonBytesAndTheExpectedBucketAndKey	pass	R3	Adapter: AWS SDK doubles	Archive raw JSON bytes	Target bucket, key, content type and SDK body bytes match
+CloudStorageContractTest	checksManifestExistenceThroughBoundedIndexQuery	pass	R3	Adapter: AWS SDK doubles	Manifest-index query returns a record, then no records	True then false, with limit 1 and the manifest number as key condition
+CloudStorageContractTest	decodesAnItemAndUsesPrimaryKeyForReadAndDelete	pass	R5	Adapter: AWS SDK doubles	Read an indexed item, read a missing item, then remove by reference	Item fields decode, missing read is empty and delete uses the shipment reference
+CloudStorageContractTest	readsOriginalBytesAndSendsTargetedDeletion	pass	R3/R5	Adapter: AWS SDK doubles	Read and remove an S3 object by key	Original bytes returned and delete addressed to the same bucket and key
+CloudStorageContractTest	consumesBothPagesFromTheAscendingCarrierIndex	pass	R5	Adapter: AWS SDK doubles	SDK returns two carrier-index pages and a continuation key	Both refs retained in order, second request uses the first page's key
+DispatchHttpTest	twoKnownTariffsProduceThePublishedWorkedTotal	pass	R1	System: HTTP and memory stores	Register standard and express parcels from the worked example	201, express charge 8.74 and total 16.99
+DispatchHttpTest	exposesHealthAndAStableProblemForUnknownRoutes	pass	Q2	System: HTTP and memory stores	GET health and an unknown route	200 UP then 404 REQUEST_REJECTED with the unknown path
+DispatchHttpTest	missingArchiveReportsNotFoundWhileIndexRemainsReadable	pass	R5/Q2	System: HTTP and memory stores	Remove the archive object from a registered shipment	Raw read gives 404 SHIPMENT_NOT_FOUND and summary still gives 200
+DispatchHttpTest	registersMixedParcelsAndReadsExactOriginalBytes	pass	R1/R3/R4	System: HTTP and memory stores	Register known and unknown tariffs with an extra Unicode field	201, total 8.25, unknown charge null, stored key and original bytes match
+DispatchHttpTest	deleteRemovesIndexAndArchiveAndReturnsMissingOnRepeat	pass	R5	System: HTTP and memory stores	Register, delete, read again and repeat delete	204, both stores and listing empty, subsequent reads and delete return 404
+DispatchHttpTest	allUnratedParcelsStillRegisterWithZeroTotal	pass	R4	System: HTTP and memory stores	Register two parcels with unknown tariffs	201, count 2, total zero, both UNRATED with null charges
+DispatchHttpTest	listsOldestFirstForOnlyTheRequestedCarrier	pass	R5	System: HTTP and memory stores	Register two dates newest first and one record for another carrier	200, only the target carrier's refs oldest first, unknown carrier listing empty
+DispatchHttpTest	duplicateLeavesOriginalEvidenceAndListingUnchanged	pass	R3	System: HTTP and memory stores	Submit the same manifest number with a changed body	409, one listed reference and unchanged original bytes
+ManifestControllerTest	mapsDuplicateAndUnexpectedWriteFailuresToStableProblems	pass	Q2	Web: MockMvc	Registration throws a duplicate exception, then an unexpected write exception	409 DUPLICATE_MANIFEST with identifier, then 500 INTERNAL_ERROR with generic detail
+ManifestControllerTest	forwardsTheSmallPositiveWeightBoundary	pass	R2	Web: MockMvc	Supply weight 0.001 kg	201 and registration receives the unchanged weight
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[1]	pass	R2/Q2	Web: MockMvc	missing manifest identifier	400 VALIDATION_FAILED naming manifestNo, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[2]	pass	R2/Q2	Web: MockMvc	blank manifest identifier	400 VALIDATION_FAILED naming  , correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[3]	pass	R2/Q2	Web: MockMvc	missing carrier	400 VALIDATION_FAILED naming carrier, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[4]	pass	R2/Q2	Web: MockMvc	blank carrier identifier	400 VALIDATION_FAILED naming  , correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[5]	pass	R2/Q2	Web: MockMvc	bad contact email	400 VALIDATION_FAILED naming bad-email, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[6]	pass	R2/Q2	Web: MockMvc	missing date	400 VALIDATION_FAILED naming dispatchDate, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[7]	pass	R2/Q2	Web: MockMvc	empty parcel list	400 VALIDATION_FAILED naming parcels, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[8]	pass	R2/Q2	Web: MockMvc	null parcel	400 VALIDATION_FAILED naming parcels[0].<list element>, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[9]	pass	R2/Q2	Web: MockMvc	blank tariff code	400 VALIDATION_FAILED naming  , correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[10]	pass	R2/Q2	Web: MockMvc	missing parcel weight	400 VALIDATION_FAILED naming parcels[0].weightKg, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[11]	pass	R2/Q2	Web: MockMvc	weight just below zero	400 VALIDATION_FAILED naming parcels[0].weightKg, correct path and timestamp, no registration call
+ManifestControllerTest	validatesFieldBeforeRegistration(String, Consumer, String)[12]	pass	R2/Q2	Web: MockMvc	zero weight	400 VALIDATION_FAILED naming parcels[0].weightKg, correct path and timestamp, no registration call
+ManifestControllerTest	reportsIncorrectMethodAndContentTypeBeforeRegistration	pass	R2/Q2	Web: MockMvc	GET the POST-only route, then POST text/plain	405 then 415, both REQUEST_REJECTED, no registration call
+ManifestControllerTest	distinguishesTruncatedJsonFromInvalidFieldType	pass	R2/Q2	Web: MockMvc	Send an opening brace only, then an impossible date	400 for both, MALFORMED_MANIFEST for syntax and VALIDATION_FAILED for the date, no registration call
+ManifestInputContractTest	rejectsJsonNullBeforeRegistration	pass	R2	Web: application context	POST JSON null	400 VALIDATION_FAILED naming manifest, no registration call
+ManifestInputContractTest	rejectsNoncanonicalCarrierIdentifier	pass	R2	Web: application context	POST carrierId set to non-uuid-carrier	400 VALIDATION_FAILED naming carrier.carrierId, no registration call
+ManifestInputContractTest	rejectsNoncanonicalManifestNumber(String)[1]	pass	R2	Web: application context	POST manifestNo set to non-uuid-manifest	400 VALIDATION_FAILED naming manifestNo, no registration call
+ManifestInputContractTest	rejectsNoncanonicalManifestNumber(String)[2]	pass	R2	Web: application context	POST manifestNo set to 1-1-1-1-1	400 VALIDATION_FAILED naming manifestNo, no registration call
+RegistrationFailureHttpTest	returnsStableProblemAndRemovesStagedManifestIfIndexWriteFails	pass	R6/Q2	System: HTTP and injected repository	Reject the index write after saving the manifest	500 INTERNAL_ERROR, attempted key no longer present in the archive
+RegistrationWorkflowTest	archivesBeforeRatingAndIndexesEachIndividuallyRoundedCharge	pass	R1/R3/R4	Service: controlled dependencies	Two half-cent parcels separated by an unknown tariff	Archive precedes pricing and indexing, parcel order retained, individual charge 1.01 and total 2.02
+RegistrationWorkflowTest	failedCleanupPreservesThePrimaryErrorAndAddsContext	pass	R6	Service: controlled dependencies	Fail the index write and subsequent archive removal	Original index exception propagates with cleanup exception suppressed
+RegistrationWorkflowTest	failedIndexWriteRemovesTheExactArchivedObject	pass	R6	Service: controlled dependencies	Archive succeeds but indexing fails	Index error propagates and removal uses the exact staged key
+RegistrationWorkflowTest	failedArchiveWriteStopsBeforePricingOrIndexing	pass	R6	Service: controlled dependencies	Fail the first archive write	Error propagates before tariff lookup or index write
+RegistrationWorkflowTest	duplicateStopsBeforeArchiveAndTariffLookup	pass	R3	Service: controlled dependencies	Make the manifest existence check return true	Duplicate exception before any archive, pricing or index write
+TariffHttpContractTest	readTimeoutGivesNoTariff	pass	R4	Adapter: loopback HTTP	Delay reply beyond client's 400 ms read timeout	GET /tariffs/TRF-9 recorded and no tariff returned
+TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[1]	pass	R4	Adapter: loopback HTTP	Empty provider response with HTTP 404	GET /tariffs/TRF-9 recorded and no tariff returned
+TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[2]	pass	R4	Adapter: loopback HTTP	Empty provider response with HTTP 503	GET /tariffs/TRF-9 recorded and no tariff returned
+TariffHttpContractTest	unavailableOrEmptyResponsesGiveNoTariff(int)[3]	pass	R4	Adapter: loopback HTTP	Empty provider response with HTTP 204	GET /tariffs/TRF-9 recorded and no tariff returned
+TariffHttpContractTest	simulationIncludesBothCatalogEdges(String)[1]	pass	R4	Unit: simulation adapter	Look up TRF-1	Returns tariff with code TRF-1
+TariffHttpContractTest	simulationIncludesBothCatalogEdges(String)[2]	pass	R4	Unit: simulation adapter	Look up TRF-500	Returns tariff with code TRF-500
+TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[1]	pass	R4	Unit: simulation adapter	Look up TRF-0	No matching tariff
+TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[2]	pass	R4	Unit: simulation adapter	Look up TRF-501	No matching tariff
+TariffHttpContractTest	simulationExcludesOutOfRangeAndNonmatchingCodes(String)[3]	pass	R4	Unit: simulation adapter	Look up STANDARD	No matching tariff
+TariffHttpContractTest	requestsTheTariffPathAndMapsMoneyAndSurcharge	pass	R4	Adapter: loopback HTTP	Return a standard tariff with extra provider fields	GET /tariffs/TRF-1, mapped Standard rate with base 4.50, price/kg 1.20 and surcharge 0.10
+TariffHttpContractTest	invalidTariffJsonGivesNoTariff	pass	R4	Adapter: loopback HTTP	Reply HTTP 200 with truncated JSON	GET /tariffs/TRF-9 recorded and no tariff returned

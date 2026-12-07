@@ -1,10 +1,12 @@
-GitHub Actions workflow run 47588663697
-https://github.com/gregoriusjason/st-campusshop/actions/runs/47588663697
-Head: 18dd5e4d7c3c6b85a74562fc52f062f14fe6c87d
+GitHub Actions workflow run 47895432830
+https://github.com/gregoriusjason/st-campusshop/actions/runs/47895432830
+Head: c5bde2ac9be2ccc4b50f78b630b6c22c73c07b50
 Event: push
-Started (UTC): 2026-12-06T00:36:31Z
+Started (UTC): 2026-12-07T18:50:49Z
 Job conclusion: success
 Artifact: test-and-coverage-reports
-Verified JUnit: 7 reports, 55 tests, 0 failures, 0 errors, 0 skipped.
-BRANCH: 30 covered, 0 missed
-LINE: 343 covered, 24 missed
+Packaged-service scenario: Exercise packaged service over HTTP (success).
+Full hosted JaCoCo report preserved in jacoco.zip. Local and hosted root counters agree.
+Verified JUnit: 8 reports, 59 tests, 0 failures, 0 errors, 0 skipped.
+BRANCH: 32 covered, 0 missed
+LINE: 345 covered, 24 missed
