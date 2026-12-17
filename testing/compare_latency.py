@@ -59,6 +59,8 @@ def run_probe(directory, pair, order, mode):
         f"-Djacoco.skip={skip_coverage}",
         "test",
     ]
+    # clear old samples first so we only read results from this run
+    samples_path.unlink(missing_ok=True)
     run = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, timeout=180)
     if run.returncode:
